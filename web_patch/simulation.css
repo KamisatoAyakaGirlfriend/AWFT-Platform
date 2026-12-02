@@ -1,0 +1,143 @@
+.simulation-page { font-family: "Segoe UI", "Microsoft JhengHei", sans-serif; }
+.simulation-page .dashboard-header, #simulation-main { width: min(1440px, calc(100% - 64px)); margin-left: auto; margin-right: auto; }
+.simulation-page .dashboard-header { padding-top: 28px; padding-bottom: 26px; }
+.simulation-page .dashboard-header h1 { font-size: 26px; }
+.simulation-page .dashboard-header p { margin-top: 7px; color: #718199; font-size: 13px; line-height: 1.6; }
+.simulation-page .dashboard-header > .sim-mode-badge { margin-left: auto; }
+#simulation-main { margin-bottom: 56px; }
+.simulation-page button, .simulation-page input, .simulation-page select { font: inherit; }
+.simulation-page button { cursor: pointer; }
+.simulation-page button:disabled { cursor: default; opacity: .5; }
+.simulation-page :focus-visible { outline: 3px solid #9cbced; outline-offset: 2px; }
+.sim-mode-badge, .sim-universe { display: inline-flex; padding: 6px 10px; border: 1px solid #d8e5ed; border-radius: 6px; background: #eef6f8; color: #497580; font-size: 11px; white-space: nowrap; }
+.sim-card { margin-bottom: 22px; padding: 28px; border: 1px solid #dce5ef; border-radius: 13px; background: #fff; box-shadow: 0 3px 14px #243b5303; }
+.sim-section-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 24px; }
+.sim-section-heading h2, .sim-results-heading h2 { margin: 0; color: #20364f; font-size: 19px; font-weight: 650; }
+.sim-section-heading p, .sim-results-heading p { margin-top: 7px; color: #718199; font-size: 13px; line-height: 1.6; }
+#sim-fields { border: 0; min-width: 0; margin: 0; padding: 0; }
+.sim-form-grid { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 22px; }
+.sim-field { min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+.sim-field > label, .sim-field-label { color: #52657e; font-size: 13px; font-weight: 600; }
+.sim-field select, .sim-currency-input, .simulation-page .query-date-trigger { height: 46px; border: 1px solid #d3deeb; border-radius: 8px; background: #fff; color: #233b55; font-size: 15px; }
+.sim-field select { width: 100%; padding: 0 12px; }
+.sim-currency-input { display: flex; align-items: center; gap: 10px; padding: 0 13px; }
+.sim-currency-input > span { flex-shrink: 0; color: #8091a7; font-size: 12px; white-space: nowrap; }
+.sim-currency-input input { min-width: 0; width: 100%; height: 100%; border: 0; background: transparent; color: #20364f; font-size: 18px; font-variant-numeric: tabular-nums; outline-offset: -2px; }
+.sim-currency-input input::placeholder { color: #a4b0c0; font-size: 14px; }
+.sim-currency-input:focus-within { border-color: #6697ca; }
+.sim-period-row { display: grid; grid-template-columns: 1fr 1.7fr 1fr; gap: 22px; margin-top: 26px; }
+.sim-period-buttons { display: flex; gap: 6px; }
+.sim-period-buttons button { flex: 1; min-width: 0; height: 46px; padding: 0 5px; border: 1px solid #d7e1ed; border-radius: 8px; background: #fff; color: #5f748e; font-size: 13px; white-space: nowrap; }
+.sim-period-buttons button[aria-pressed="true"] { border-color: #527dab; background: #eaf2fa; color: #294f7a; box-shadow: inset 0 0 0 1px #527dab22; font-weight: 600; }
+.sim-helper { color: #7a8ba1; font-size: 12px; line-height: 1.8; }
+#sim-period-note { margin-top: 10px; }
+.sim-form-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 22px; padding-top: 20px; border-top: 1px solid #edf1f6; }
+.sim-form-actions { display: flex; gap: 10px; }
+.sim-primary, .sim-secondary { display: inline-flex; justify-content: center; align-items: center; gap: 18px; padding: 11px 18px; border: 1px solid #d7e1ed; border-radius: 8px; background: #fff; color: #526d8c; font-size: 13px; white-space: nowrap; }
+.sim-primary { border-color: #244d75; background: #244d75; color: #fff; }
+.sim-primary:hover { background: #193c60; }
+.sim-secondary:hover { background: #f1f6fc; }
+.sim-status-row { display: flex; align-items: center; gap: 15px; }
+#sim-status { margin-top: 14px; color: #526d8c; font-size: 13px; line-height: 1.8; }
+#sim-status:empty { margin: 0; }
+#sim-status.sim-error { color: #b14c4c; }
+.sim-method { margin-top: 20px; padding-top: 14px; border-top: 1px solid #edf1f6; color: #73859c; font-size: 12px; line-height: 1.8; }
+.sim-method summary { width: fit-content; color: #607b99; cursor: pointer; }
+.sim-method > div { max-width: 1000px; padding-top: 8px; }
+.sim-method p + p { margin-top: 7px; }
+.sim-empty { padding: 48px 20px 64px; text-align: center; }
+.sim-empty svg { width: 85px; height: 65px; margin-bottom: 18px; }
+.sim-empty h2 { color: #6c8099; font-size: 18px; font-weight: 500; }
+.sim-empty p { margin-top: 12px; color: #8d9caf; font-size: 13px; line-height: 1.8; }
+.sim-results-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin: 32px 0 18px; }
+.sim-stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
+.sim-stat { min-width: 0; padding: 22px; border: 1px solid #dce5ef; border-radius: 11px; background: #fff; }
+.sim-stat > p { color: #718199; font-size: 13px; }
+.sim-stat > strong { display: block; margin: 13px 0 9px; color: #233d59; font-size: clamp(20px,2vw,30px); font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.sim-stat > small { color: #92a0b2; font-size: 11px; }
+.sim-positive { color: #be5258 !important; }
+.sim-negative { color: #278b72 !important; }
+.sim-chart-key { display: flex; flex-wrap: wrap; gap: 16px; color: #72849b; font-size: 11px; }
+.sim-chart-key span { display: flex; align-items: center; gap: 7px; }
+.sim-chart-key span::before { content: ''; width: 18px; border-top: 2px solid #427a98; }
+.sim-chart-key span:last-child::before { border-top: 2px dashed #acb9c9; }
+.sim-svg-chart { width: 100%; min-width: 0; }
+.sim-svg-chart svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.sim-chart-readout { min-height: 23px; margin-top: 10px; color: #69819d; font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+.sim-account { display: flex; flex-wrap: wrap; gap: 14px 30px; margin-bottom: 24px; padding: 16px 20px; border-radius: 9px; background: #f6f9fc; color: #70849c; font-size: 12px; }
+.sim-account strong { display: block; margin-top: 7px; color: #2e4968; font-size: 17px; font-weight: 600; }
+.sim-table-wrap { overflow-x: auto; }
+.sim-table { width: 100%; border-collapse: collapse; white-space: nowrap; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }
+.sim-table th { padding: 13px 12px; border-bottom: 1px solid #dfe7f0; background: #f7f9fc; color: #73849b; font-size: 11px; font-weight: 500; }
+.sim-table td { padding: 15px 12px; border-bottom: 1px solid #edf1f6; color: #3d5674; }
+.sim-table th:first-child, .sim-table td:first-child { text-align: left; }
+.sim-table tr:last-child td { border-bottom: 0; }
+.sim-stock-link { border: 0; padding: 0; background: transparent; color: #2f648e; font-size: 13px; font-weight: 600; }
+.sim-stock-link:hover { text-decoration: underline; }
+.sim-side-buy, .sim-side-sell { padding: 4px 7px; border-radius: 4px; background: #fbeef0; color: #be5258; font-size: 11px; }
+.sim-side-sell { background: #eaf7f0; color: #278b72; }
+.sim-trade-filter { display: flex; align-items: center; gap: 10px; color: #7a8da4; font-size: 12px; }
+.sim-trade-filter select { max-width: 180px; padding: 7px 10px; border: 1px solid #d3deeb; border-radius: 7px; background: #fff; color: #3d5674; font-size: 13px; }
+.sim-pagination { display: flex; justify-content: flex-end; align-items: center; gap: 14px; margin-top: 18px; color: #7a8da4; font-size: 12px; }
+.sim-pagination button { padding: 7px 10px; font-size: 12px; }
+.sim-stock-details > summary, .sim-skipped > summary { color: #3d5674; font-size: 15px; font-weight: 600; cursor: pointer; }
+.sim-stock-details > summary span { margin-left: 14px; color: #92a0b2; font-size: 12px; font-weight: 400; }
+.sim-stock-body { padding-top: 25px; }
+#sim-stock-status { color: #73849b; font-size: 13px; margin-bottom: 10px; }
+.sim-skipped > p { margin: 14px 0; color: #7a8ba1; font-size: 12px; line-height: 1.8; }
+#sim-skipped-list { max-height: 240px; overflow-y: auto; }
+#sim-skipped-list p { margin: 8px 0; color: #73849b; font-size: 12px; }
+@media(max-width:1200px) { .sim-period-row { grid-template-columns: 1fr 1.5fr 1fr; gap: 14px; } .sim-card { padding: 22px; } .sim-stat { padding: 18px; } }
+@media(max-width:760px) {
+  .simulation-page .dashboard-header, #simulation-main { width: calc(100% - 28px); }
+  .simulation-page .dashboard-header { gap: 10px; padding-top: 20px; padding-bottom: 20px; }
+  .simulation-page .dashboard-header h1 { font-size: 23px; }
+  .simulation-page .dashboard-header > .sim-mode-badge { display: none; }
+  .sim-card { padding: 18px; }
+  .sim-form-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .sim-capital { grid-column: 1 / -1; }
+  .sim-period-row { grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+  .sim-period { grid-column: 1/-1; grid-row: 2; }
+  .sim-form-footer { align-items: stretch; flex-direction: column; }
+  .sim-form-actions { justify-content: flex-end; }
+  .sim-stat-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sim-stat { padding: 16px; }
+  .sim-stat > strong { font-size: 21px; }
+  .sim-section-heading { gap: 12px; }
+  .sim-section-heading h2 { font-size: 17px; }
+  .sim-universe { display: none; }
+  .sim-equity-card .sim-section-heading { flex-direction: column; }
+  .sim-account { gap: 18px; }
+  .sim-account > div { flex: 1 1 40%; }
+  .sim-stock-details > summary span { display: block; margin: 10px 0 0 16px; }
+}
+/* Daily model inference: preserve the existing navigation and chart page. */
+.simulation-page { font-size: 16px; }
+.simulation-page .dashboard-header p, .sim-section-heading p, .sim-results-heading p,
+.sim-field > label, .sim-field-label, .sim-helper, #sim-status, .sim-primary, .sim-secondary,
+.sim-period-buttons button, .sim-trade-filter, .sim-trade-filter select, .sim-stock-link,
+.sim-method, .sim-table, .sim-table th, .sim-stat > p, #sim-stock-status { font-size: 14px; }
+.sim-stat > small, .sim-mode-badge, .sim-universe, .sim-chart-key { font-size: 12px; }
+.sim-field select, .sim-trade-filter select {
+  appearance: none; padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23526d8c' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+}
+.sim-day-review { border-top: 1px solid #e5edf4; margin-top: 20px; padding-top: 20px; }
+.sim-day-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.sim-day-controls label { display: flex; align-items: center; gap: 10px; color: #526d8c; font-size: 14px; }
+#sim-view-date { min-width: 0; width: 156px; padding: 9px 10px; border: 1px solid #d3deeb; border-radius: 7px; color: #233b55; background: #fff; font-size: 14px; }
+.sim-range-label { display: block; margin-top: 20px; color: #526d8c; font-size: 14px; }
+#sim-day-slider { width: 100%; accent-color: #427a98; margin: 12px 0 20px; }
+.sim-day-values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; color: #6a7d94; font-size: 14px; }
+.sim-day-values strong { display: block; margin-top: 7px; color: #254762; font-size: 20px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#sim-day-note { margin-top: 18px; }
+.sim-decisions summary { color: #3d5674; font-size: 16px; font-weight: 600; cursor: pointer; }
+.sim-decisions .sim-helper { margin: 14px 0; }
+@media(max-width:760px) {
+  .sim-day-values { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .sim-day-controls { align-items: stretch; }
+  .sim-day-controls label { order: -1; width: 100%; }
+  .sim-day-controls button { flex: 1; }
+  .sim-day-controls .sim-helper { width: 100%; }
+}

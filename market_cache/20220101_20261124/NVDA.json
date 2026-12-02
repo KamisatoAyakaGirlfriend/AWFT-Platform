@@ -1,0 +1,8 @@
+{
+  "ticker": "NVDA",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-25",
+  "downloaded_at_utc": "2026-11-25T00:30:21.725816+00:00",
+  "sha256": "654a9fcf5470b2b2228fadae59f3a8aa0b261d1799e8fc7e056f028e1bd86257",
+  "provider": "Yahoo Finance / yfinance"
+}

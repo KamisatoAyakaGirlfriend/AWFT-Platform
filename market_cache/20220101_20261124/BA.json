@@ -1,0 +1,8 @@
+{
+  "ticker": "BA",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-25",
+  "downloaded_at_utc": "2026-11-25T00:30:16.216377+00:00",
+  "sha256": "3caa12199fcc162e33202b57902748f06b261d4c4dbf22c832795228ba1e09d1",
+  "provider": "Yahoo Finance / yfinance"
+}

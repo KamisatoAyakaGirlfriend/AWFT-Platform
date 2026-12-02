@@ -1,0 +1,8 @@
+{
+  "ticker": "DIS",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-24",
+  "downloaded_at_utc": "2026-11-24T00:30:20.718639+00:00",
+  "sha256": "77d6195d2414aedb606db80149fa1afb729d55194d3b6b1119b5638a8af040c0",
+  "provider": "Yahoo Finance / yfinance"
+}

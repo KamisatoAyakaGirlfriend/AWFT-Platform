@@ -1,0 +1,8 @@
+{
+  "ticker": "SHW",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-24",
+  "downloaded_at_utc": "2026-11-24T00:30:25.478865+00:00",
+  "sha256": "969528a946dfb944d4c05139462e02160f9bb4f6ec374a689309822129096434",
+  "provider": "Yahoo Finance / yfinance"
+}

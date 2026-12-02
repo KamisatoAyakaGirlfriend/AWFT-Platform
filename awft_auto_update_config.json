@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "year": 2026,
+  "website": "C:\\xampp\\htdocs\\finance02",
+  "php": "C:\\xampp\\php\\php.exe",
+  "daily_time": "08:30",
+  "initial_cash": 1000000.0
+}

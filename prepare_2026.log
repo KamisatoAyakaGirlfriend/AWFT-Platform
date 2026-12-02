@@ -1,0 +1,47 @@
+C:\Users\sky52\Desktop\awft_model_check\prepare_2026.py:56: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  completed = closes.loc[closes + pd.Timedelta(minutes=45) <= now]
+
+準備期間：2026-01-02 至 2026-11-19（223 個交易日）
+另下載 2022 年起的歷史資料，供技術指標與風控暖機。
+[下載 1/31] AAPL
+[下載 2/31] AMGN
+[下載 3/31] AMZN
+[下載 4/31] AXP
+[下載 5/31] BA
+[下載 6/31] CAT
+[下載 7/31] CRM
+[下載 8/31] CSCO
+[下載 9/31] CVX
+[下載 10/31] DIS
+[下載 11/31] GS
+[下載 12/31] HD
+[下載 13/31] HON
+[下載 14/31] IBM
+[下載 15/31] JNJ
+[下載 16/31] JPM
+[下載 17/31] KO
+[下載 18/31] MCD
+[下載 19/31] MMM
+[下載 20/31] MRK
+[下載 21/31] MSFT
+[下載 22/31] NKE
+[下載 23/31] NVDA
+[下載 24/31] PG
+[下載 25/31] SHW
+[下載 26/31] TRV
+[下載 27/31] UNH
+[下載 28/31] V
+[下載 29/31] VZ
+[下載 30/31] WMT
+[下載 31/31] ^VIX
+[計算] 原模型的 8 項技術指標…
+[計算] VIX 與原專案的 turbulence…
+[驗證] 使用實際資料抽查第一天與最後一天的 301 維模型輸入…
+
+========== 2026 資料準備成功 ==========
+期間：2026-01-02 至 2026-11-19
+股票：30 檔 / 交易日：223 / 資料列：6690
+每日股票順序、8 項指標、VIX、301 維輸入：檢查通過。
+首、末日的模型輸入與 30 個輸出動作：檢查通過。
+輸出資料夾：C:\Users\sky52\Desktop\awft_model_check\data_2026
+這一步完成資料準備，下一步再進行買賣與帳戶模擬。

@@ -1,0 +1,8 @@
+{
+  "ticker": "CAT",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-25",
+  "downloaded_at_utc": "2026-11-25T00:30:16.525797+00:00",
+  "sha256": "3cab77a08f1fd9b16fa4f6f1bea8683d69924bbb13bd17d5398741eddef7bd6d",
+  "provider": "Yahoo Finance / yfinance"
+}

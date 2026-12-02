@@ -1,0 +1,8 @@
+{
+  "ticker": "AXP",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-28",
+  "downloaded_at_utc": "2026-11-30T14:07:18.847585+00:00",
+  "sha256": "2a3d9159aaf0d794afcd1742fb830bc72c81b24c0a6a5980f72c15f570722d8e",
+  "provider": "Yahoo Finance / yfinance"
+}

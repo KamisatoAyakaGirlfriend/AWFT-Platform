@@ -1,0 +1,8 @@
+{
+  "ticker": "PG",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-26",
+  "downloaded_at_utc": "2026-11-26T00:30:20.971915+00:00",
+  "sha256": "34c0da83e2895eec22a4c8ade3412aa092bb68d3f2bae0e1f41bf50f7c4279f4",
+  "provider": "Yahoo Finance / yfinance"
+}

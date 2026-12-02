@@ -1,0 +1,8 @@
+{
+  "ticker": "HON",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-24",
+  "downloaded_at_utc": "2026-11-24T00:30:21.640000+00:00",
+  "sha256": "3d9c11d2b30dad6f6ac1cd1c3d2eebf756c589dde25def418e281eeb98ea481d",
+  "provider": "Yahoo Finance / yfinance"
+}

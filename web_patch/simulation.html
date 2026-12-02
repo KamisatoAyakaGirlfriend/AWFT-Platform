@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>資金模擬｜投資分析平台</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2316324f%22%2F%3E%3Cpath%20d%3D%22M6%2023L12%2017L17%2020L26%209%22%20fill%3D%22none%22%20stroke%3D%22%232dd4bf%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+  <link href="style.css?v=header-layout-1" rel="stylesheet">
+  <link href="dashboard.css?v=clean-ui-20261113" rel="stylesheet">
+  <link href="app-nav.css?v=sidebar-20261118" rel="stylesheet">
+  <link href="simulation.css?v=model-inference-20261120" rel="stylesheet">
+  <script src="app-nav.js?v=sidebar-20261118" defer></script>
+  <script src="date-picker.js?v=simulation-20261118" defer></script>
+  <script src="simulation.js?v=model-inference-20261120" defer></script>
+</head>
+<body class="simulation-page">
+  <header class="dashboard-header"><div><h1>資金模擬</h1><p>設定一筆本金，觀察一段期間的資產變化。</p></div><span class="sim-mode-badge">模型逐日模擬</span></header>
+  <main id="simulation-main">
+    <section class="sim-card sim-settings" aria-labelledby="sim-settings-title">
+      <div class="sim-section-heading"><div><h2 id="sim-settings-title">開始一段投資模擬</h2><p>每天依照你的剩餘現金與持股，由所選模型重新做交易決策。</p></div><span class="sim-universe">美股 30 檔</span></div>
+      <form id="simulation-form" novalidate>
+        <fieldset id="sim-fields" disabled>
+          <div class="sim-form-grid">
+            <div class="sim-field"><label for="sim-market">市場</label><select id="sim-market"><option value="us">美國市場 · USD</option></select></div>
+            <div class="sim-field"><label for="sim-model">模型</label><select id="sim-model"><option value="reinforce">AWFT</option></select></div>
+            <div class="sim-field sim-capital"><label for="sim-cash">初始資金</label><div class="sim-currency-input"><span>US$</span><input id="sim-cash" name="cash" inputmode="decimal" type="number" min="1" max="1000000000" step="0.01" placeholder="例如 10000" required><span>美元</span></div></div>
+          </div>
+          <div class="sim-period-row">
+            <div class="sim-field"><label for="sim-start-trigger">開始日期</label><input type="date" id="sim-start" hidden><button type="button" id="sim-start-trigger" class="query-date-trigger" aria-haspopup="dialog" aria-expanded="false"><span id="sim-start-value" class="query-date-placeholder">選擇日期</span><span aria-hidden="true">▦</span></button></div>
+            <div class="sim-field sim-period"><span class="sim-field-label">投入期間</span><div class="sim-period-buttons" role="group" aria-label="投入期間"><button type="button" data-months="1" aria-pressed="false">1 個月</button><button type="button" data-months="3" aria-pressed="true">3 個月</button><button type="button" data-months="6" aria-pressed="false">半年</button><button type="button" data-months="12" aria-pressed="false">1 年</button><button type="button" data-months="custom" aria-pressed="false">自訂</button></div></div>
+            <div class="sim-field"><label for="sim-end-trigger">結束日期</label><input type="date" id="sim-end" hidden><button type="button" id="sim-end-trigger" class="query-date-trigger" aria-haspopup="dialog" aria-expanded="false"><span id="sim-end-value" class="query-date-placeholder">選擇日期</span><span aria-hidden="true">▦</span></button></div>
+          </div>
+          <p id="sim-period-note" class="sim-helper">選擇開始日期後，依投入期間自動帶出結束日期，也可以自行修改。</p>
+          <div class="sim-form-footer"><div><p id="sim-coverage" class="sim-helper"></p><p id="sim-fee" class="sim-helper"></p></div><div class="sim-form-actions"><button id="sim-reset" type="button" class="sim-secondary">重新設定</button><button id="sim-run" type="submit" class="sim-primary">開始模擬</button></div></div>
+        </fieldset>
+      </form>
+      <div class="sim-status-row"><p id="sim-status" role="status" aria-live="polite">正在確認可模擬的資料期間…</p><button id="sim-retry" type="button" class="sim-secondary" hidden>重新連線</button></div>
+      <details class="sim-method"><summary>這個模擬如何運作？</summary><div><p>每日把當時的現金、持股、收盤價與技術指標交給模型重新推論。第一個交易日從全現金、零持股開始，收盤後產生第一批決策，下一個交易日開盤成交。</p><p>先賣後買，買賣交易成本各 0.10%；現金不足時買入可負擔的數量，沒有持股則不賣出，不借款、不放空。一般模型動作沿用每檔每日最多 100 模擬股的設定；前一收盤 VIX 達 70 時於下一開盤清倉。跨年延續現金、持股與成本，期末保留尚未賣出的持股。</p><p>價格沿用原模型的還原 OHLC，因此股數標示為「模擬股數」。股息與拆股效果反映於下載當時的還原序列，不另外將股息逐筆存入現金；未另外計入滑價、稅或匯率。已實現損益依含交易成本的加權平均成本計算；最大回落以每日收盤總資產計算。</p><p>本模型權重以 2022–2024 年資料訓練，可模擬 2025 年起的可用行情。最後一天的收盤決策會列出，但不在所選期間外成交。</p></div></details>
+    </section>
+
+    <section id="sim-empty" class="sim-empty" aria-label="尚未開始模擬"><svg viewBox="0 0 80 60" fill="none" aria-hidden="true"><path d="M8 6v44h64" stroke="#c9d7e7" stroke-width="2"/><path d="m15 40 12-9 12 4 13-17 15-7" stroke="#679eaf" stroke-width="3"/><circle cx="67" cy="11" r="4" fill="#679eaf"/></svg><h2>你的資產曲線，從這裡開始</h2><p>輸入本金與起訖日期，即可查看模擬成效、持股與交易紀錄。</p></section>
+
+    <div id="sim-results" hidden>
+      <div class="sim-results-heading"><div><h2>模擬成效</h2><p id="sim-result-context"></p></div><span class="sim-mode-badge">模型逐日推論</span></div>
+      <div class="sim-stat-grid">
+        <article class="sim-stat"><p>期末總資產</p><strong id="sim-stat-asset"></strong><small>剩餘現金＋持股市值</small></article>
+        <article class="sim-stat"><p>總損益</p><strong id="sim-stat-pnl"></strong><small>已計入買賣交易成本</small></article>
+        <article class="sim-stat"><p>期間報酬率</p><strong id="sim-stat-return"></strong><small>相對於初始本金</small></article>
+        <article class="sim-stat"><p>收盤最大回落</p><strong id="sim-stat-drawdown"></strong><small>依每日收盤資產計算</small></article>
+      </div>
+      <section class="sim-card sim-equity-card" aria-labelledby="sim-equity-title"><div class="sim-section-heading"><div><h2 id="sim-equity-title">總資產變化</h2><p id="sim-chart-caption"></p></div><div class="sim-chart-key"><span>帳戶總資產</span><span>初始本金</span></div></div><div id="sim-equity-chart" class="sim-svg-chart"></div><p id="sim-chart-readout" class="sim-chart-readout" aria-live="off"></p><div class="sim-day-review"><div class="sim-day-controls"><button id="sim-day-prev" class="sim-secondary" type="button">前一交易日</button><label>檢視日期<input id="sim-view-date" type="date"></label><button id="sim-day-next" class="sim-secondary" type="button">下一交易日</button><span id="sim-day-count" class="sim-helper"></span></div><label class="sim-range-label" for="sim-day-slider">逐日檢視</label><input id="sim-day-slider" type="range" min="0" step="1"><div id="sim-day-values" class="sim-day-values"></div><p id="sim-day-note" class="sim-helper"></p></div></section>
+      <section class="sim-card sim-positions" aria-labelledby="sim-holdings-title"><div class="sim-section-heading"><div><h2 id="sim-holdings-title">期末帳戶</h2><p><span id="sim-account-date"></span> · 點選股票可查看還原 K 線與買賣位置。</p></div></div><div id="sim-account" class="sim-account"></div><div class="sim-table-wrap"><table class="sim-table"><thead><tr><th scope="col">股票</th><th scope="col">模擬股數</th><th scope="col">平均成本</th><th scope="col">還原收盤價</th><th scope="col">市值</th><th scope="col">配置</th><th scope="col">未實現損益</th></tr></thead><tbody id="sim-holdings"></tbody></table></div></section>
+      <details id="sim-decisions-panel" class="sim-card sim-decisions"><summary id="sim-decisions-title">當日模型決策</summary><p id="sim-decisions-note" class="sim-helper"></p><div class="sim-table-wrap"><table class="sim-table"><thead><tr><th scope="col">股票</th><th scope="col">要求增減模擬股數</th><th scope="col">實際增減模擬股數</th><th scope="col">執行日</th><th scope="col">狀態</th></tr></thead><tbody id="sim-decisions"></tbody></table></div></details>
+      <section class="sim-card" aria-labelledby="sim-trades-title"><div class="sim-section-heading"><div><h2 id="sim-trades-title">交易紀錄</h2><p id="sim-trades-count"></p></div><label class="sim-trade-filter">股票<select id="sim-trade-filter"><option value="">全部股票</option></select></label></div><div class="sim-table-wrap"><table class="sim-table"><thead><tr><th scope="col">成交日期</th><th scope="col">決策日期</th><th scope="col">股票</th><th scope="col">動作</th><th scope="col">模擬股數</th><th scope="col">還原成交價</th><th scope="col">交易成本</th><th scope="col">現金流</th><th scope="col">已實現損益</th></tr></thead><tbody id="sim-trades"></tbody></table></div><div class="sim-pagination"><button id="sim-prev" class="sim-secondary" type="button">上一頁</button><span id="sim-page"></span><button id="sim-next" class="sim-secondary" type="button">下一頁</button></div></section>
+      <details id="sim-stock-details" class="sim-card sim-stock-details"><summary>查看個股交易 <span>展開還原 K 線與模擬買賣位置</span></summary><div class="sim-stock-body"><div class="sim-section-heading"><label class="sim-trade-filter">股票<select id="sim-stock"></select></label><span class="sim-helper">紅 K：收漲　綠 K：收跌　B：買入　S：賣出</span></div><p id="sim-stock-status" role="status"></p><div id="sim-stock-chart" class="sim-svg-chart"></div><p id="sim-stock-readout" class="sim-chart-readout"></p></div></details>
+      <details id="sim-skipped-panel" class="sim-card sim-skipped"><summary id="sim-skipped-title">未成交與縮減說明</summary><p>每日重新決策不代表每天一定成交。下方列出部分縮減或略過的要求；可使用日期滑桿與「當日模型決策」查看完整原因。</p><div id="sim-skipped-list"></div></details>
+    </div>
+  </main>
+</body>
+</html>

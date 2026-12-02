@@ -1,0 +1,8 @@
+{
+  "ticker": "NKE",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-25",
+  "downloaded_at_utc": "2026-11-25T00:30:21.441133+00:00",
+  "sha256": "0f47ec88539cb65fa0a40a92a9301399890e78362eb4cabb0f1dd9d2b919623f",
+  "provider": "Yahoo Finance / yfinance"
+}

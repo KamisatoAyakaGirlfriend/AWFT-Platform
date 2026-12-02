@@ -1,0 +1,8 @@
+{
+  "ticker": "MMM",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-26",
+  "downloaded_at_utc": "2026-11-26T00:30:19.553310+00:00",
+  "sha256": "3992233238537d2d5e8bda5d86c6b9589db022d475fe1cf5b3716b3764088eae",
+  "provider": "Yahoo Finance / yfinance"
+}

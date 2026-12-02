@@ -1,0 +1,8 @@
+{
+  "ticker": "TRV",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-20",
+  "downloaded_at_utc": "2026-11-20T17:14:44.377734+00:00",
+  "sha256": "a7a1897eac14d6cf2f427a17d4b42b71091a87a002c1af3452c1f13c8e2432cb",
+  "provider": "Yahoo Finance / yfinance"
+}

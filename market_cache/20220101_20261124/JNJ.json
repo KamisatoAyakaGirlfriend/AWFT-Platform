@@ -1,0 +1,8 @@
+{
+  "ticker": "JNJ",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-25",
+  "downloaded_at_utc": "2026-11-25T00:30:19.239326+00:00",
+  "sha256": "1405b7443bc67bd6c82c95d077fe039039425e18c92bb2a8574e0a69e9c9c239",
+  "provider": "Yahoo Finance / yfinance"
+}

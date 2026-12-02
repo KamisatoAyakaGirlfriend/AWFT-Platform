@@ -1,0 +1,8 @@
+{
+  "ticker": "^VIX",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-28",
+  "downloaded_at_utc": "2026-11-30T14:07:25.485904+00:00",
+  "sha256": "2cf7b448986bb475c2ce09d201a95cb21ab37a356ea5847401d41de3b9c98a01",
+  "provider": "Yahoo Finance / yfinance"
+}

@@ -1,0 +1,15 @@
+{
+  "website_directory": "C:\\xampp\\htdocs\\finance02",
+  "previously_existing_files": [
+    "simulation.html",
+    "simulation.css",
+    "simulation.js"
+  ],
+  "installed_files": [
+    "simulation.html",
+    "simulation.css",
+    "simulation.js",
+    "get_model_simulation.php",
+    "model_service_config.php"
+  ]
+}

@@ -1,0 +1,42 @@
+第一步：確認你的 AWFT 模型可以在 Windows 電腦執行
+
+1. 將整個 awft_model_check 資料夾解壓縮到桌面。
+2. 開啟資料夾，雙擊 RUN_MODEL_CHECK.bat。
+3. 首次執行會建立本工具自己的 .venv，下載 CPU 版 PyTorch、NumPy、Pandas。
+   請保持網路連線，等待安裝與檢查完成。之後再次執行通常不必重新安裝。
+4. 看到「模型檢查成功」、輸入維度 301、輸出動作 30，代表這一步完成。
+
+這個檢查包已包含你提供的模型，不需要再搬動或重新命名 .pt。
+模型來源：2022–2024 訓練、2025 測試、第 3 次實驗、seed 45。
+模型會強制載入 CPU；這一步不需要設定 CUDA。
+
+若電腦沒有可用的 Python，請安裝 Python 3.12 後再執行。
+官方下載：https://www.python.org/downloads/windows/
+安裝時勾選 Add Python to PATH。
+
+檢查內容：
+- 確認模型檔及資料沒有被改動。
+- 使用 GitHub 原始 ReinforceAgent 的模型結構載入權重。
+- 以原實驗中 2025-01-02 的 30 檔真實測試資料建立 301 維輸入。
+- 檢查自訂本金、不同本金與持股輸入是否都能輸出 30 個有效動作。
+- 檢查確定性推論是否可重複。
+
+檢查成功後會產生：
+output/model_check_result.json：環境版本、模型資訊與測試結果。
+output/model_check_actions.csv：這次範例輸入得到的 30 個原始動作。
+setup_and_check.log：安裝與執行紀錄。
+
+原始動作是 [-1,1] 的政策輸出，不等同於成交股數。
+本次沒有模擬交易、計算盈虧或產生 2026 績效。
+下一步才是準備 2026 行情與特徵、建立帳戶交易流程並接到網站。
+
+如果出現錯誤，保留視窗內容或 setup_and_check.log，再確認錯誤原因。
+
+熟悉命令列者也可以在套件已就緒的環境直接執行：
+python check_model.py --cash 10000
+
+原始碼來源：
+https://github.com/chuan-ccw/GraduationProject_AWFT_and_TS
+commit: 21670c6def991a531e4025db6fd760bdfd417ce2
+reinforce.py 與 LICENSE 保留原專案內容。
+PyTorch 安裝說明：https://pytorch.org/get-started/locally/

@@ -1,0 +1,8 @@
+{
+  "ticker": "GS",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-19",
+  "downloaded_at_utc": "2026-11-19T18:18:40.114031+00:00",
+  "sha256": "4c862c1dfac6c4d79a929094cf4c830e09d8b046a33b34870102e7d3787f52aa",
+  "provider": "Yahoo Finance / yfinance"
+}

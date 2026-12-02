@@ -1,0 +1,8 @@
+{
+  "ticker": "AAPL",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-12-01",
+  "downloaded_at_utc": "2026-12-01T10:25:54.634390+00:00",
+  "sha256": "25b938c11814736a3b0e0b91a6ed1cdd2e56872108765f423bad48691769b162",
+  "provider": "Yahoo Finance / yfinance"
+}

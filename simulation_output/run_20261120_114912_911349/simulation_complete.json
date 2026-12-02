@@ -1,0 +1,47 @@
+{
+  "status": "complete",
+  "schema_version": 1,
+  "files": {
+    "simulation_result.json": {
+      "sha256": "4d9fed9ce03b749e425710e61103459992112ff3e4776206bf75e6f7621af7b9",
+      "bytes": 3346597
+    },
+    "daily_assets.csv": {
+      "sha256": "06654e456415b6cbd40debd0c90c64733609f298e7840dd1f1756d430ebb4554",
+      "bytes": 35884
+    },
+    "trades.csv": {
+      "sha256": "34789f1780ee4a2efa4d9e4a82741a1c93a85286c67b4876d04404160ecadda4",
+      "bytes": 392
+    },
+    "holdings.csv": {
+      "sha256": "a8e46a1717d5d08d6852c30002353c0ed672390211a56a504e644dce8fcff288",
+      "bytes": 316
+    },
+    "model_decisions.csv": {
+      "sha256": "2705f82d5905d06e35426441bf8a14a26489a855b43c30e4675ebc10ebab4b5e",
+      "bytes": 761443
+    },
+    "result.html": {
+      "sha256": "3ed85015e5b6c4e92231aa56cd656e98a600b3fcfc1a2c94f5f6970c44be4aa3",
+      "bytes": 2395651
+    }
+  },
+  "summary": {
+    "initial_cash": 10000.0,
+    "final_equity": 13236.948447505394,
+    "final_cash": 49.338752070824285,
+    "holdings_value": 13187.60969543457,
+    "pnl": 3236.948447505394,
+    "return_pct": 32.36948447505394,
+    "max_drawdown_pct": 8.768885590917447,
+    "realized_pnl": 0.0,
+    "unrealized_pnl": 3236.948447505394,
+    "total_fees": 9.940720527401774,
+    "trade_count": 2,
+    "decision_count": 222,
+    "trading_days": 222,
+    "pending_last_day_orders": 30,
+    "insufficient_cash_orders": 2870
+  }
+}

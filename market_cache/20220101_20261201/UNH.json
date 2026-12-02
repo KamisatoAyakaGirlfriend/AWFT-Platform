@@ -1,0 +1,8 @@
+{
+  "ticker": "UNH",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-12-02",
+  "downloaded_at_utc": "2026-12-01T21:50:13.867513+00:00",
+  "sha256": "081522722ae7bc55cbf6deeae581e88e6e11fcbd8851ea295d183f7e8dfdac12",
+  "provider": "Yahoo Finance / yfinance"
+}

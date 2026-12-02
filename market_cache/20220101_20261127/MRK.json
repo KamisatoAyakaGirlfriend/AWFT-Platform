@@ -1,0 +1,8 @@
+{
+  "ticker": "MRK",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-28",
+  "downloaded_at_utc": "2026-11-30T14:07:22.945584+00:00",
+  "sha256": "c9f18744226bf331563726cfff84bda48641fe9335e5a799c145383f342990a3",
+  "provider": "Yahoo Finance / yfinance"
+}

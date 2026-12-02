@@ -1,0 +1,8 @@
+{
+  "ticker": "V",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-19",
+  "downloaded_at_utc": "2026-11-19T18:18:44.658259+00:00",
+  "sha256": "ac3989768c69eaa590de16e53951668473630b7db2c778167e27cee0c6762ca5",
+  "provider": "Yahoo Finance / yfinance"
+}

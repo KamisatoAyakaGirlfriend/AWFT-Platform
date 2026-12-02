@@ -1,0 +1,52 @@
+{
+  "status": "complete",
+  "year": 2026,
+  "initial_cash": 1000000.0,
+  "fee_rate": 0.001,
+  "first_date": "2026-01-02",
+  "last_date": "2026-11-20",
+  "model_sha256": "dc50679357bd39aaf11ea1aa448348a11db025a0365a815a0e7945e2059e2b63",
+  "model_train_period": "2022-2024",
+  "data_created_at_utc": "2026-11-21T00:30:29.951505+00:00",
+  "data_files": {
+    "model_input.csv": {
+      "sha256": "d04d928f8e6fa418a5ebaed5aaf0c2bac197e925493cbb50c916c331a7ed68af",
+      "bytes": 1900135
+    },
+    "prices_snapshot.csv": {
+      "sha256": "4784fcf7b51f6f9f3ddc3ef004904ad750b523737ea7fb43274aa146bb135322",
+      "bytes": 7749268
+    }
+  },
+  "batch_id": "ae671362568e847f6276018999b1305b83601b81fbaa37c941add38b9ef64808",
+  "trading_days": 224,
+  "reinforce_records": 6720,
+  "last_day": {
+    "total_asset": 1108679.327320321,
+    "cash": 44.94301245973884,
+    "cash_weight": 4.053743165606429e-05,
+    "stock_weight": 0.999959462568344,
+    "stock_count": 30,
+    "held_count": 7,
+    "action_counts": {
+      "Buy": 0,
+      "Sell": 0,
+      "Hold": 30
+    }
+  },
+  "cash_flow_definition": "signed filled units valued at previous close / previous closing equity; fees excluded",
+  "files": {
+    "01_import_2026.sql": {
+      "bytes": 5826198,
+      "sha256": "848575ca3cb548db15aaf5d06c3c6d3044b9c7e8b4c5355ab10dc5332579995f"
+    },
+    "reinforce_2026.csv": {
+      "bytes": 486646,
+      "sha256": "4443a8a54505b026f7334227026cd7c82d714591af7b46f26cbcf8c0c61e7c83"
+    },
+    "daily_portfolio_2026.json": {
+      "bytes": 2297967,
+      "sha256": "7cfd5b921a75fdd567e46d0402d168c676d3bb6cbf13f5ae1bb2652f619e9b0f"
+    }
+  }
+}

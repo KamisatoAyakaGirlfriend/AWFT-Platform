@@ -1,0 +1,8 @@
+{
+  "ticker": "CSCO",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-24",
+  "downloaded_at_utc": "2026-11-24T00:30:20.041863+00:00",
+  "sha256": "d096bf85813dd1005993e26c7f2908f6a0cc345b34eeb8de74eedb8c401765e9",
+  "provider": "Yahoo Finance / yfinance"
+}

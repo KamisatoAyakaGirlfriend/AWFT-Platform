@@ -1,0 +1,8 @@
+{
+  "ticker": "WMT",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-20",
+  "downloaded_at_utc": "2026-11-20T17:14:45.496736+00:00",
+  "sha256": "e230ef4942e0ae1c666c25a2cde53177b3ae8d6bef558f0a815e620d90ee7672",
+  "provider": "Yahoo Finance / yfinance"
+}

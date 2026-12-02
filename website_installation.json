@@ -1,0 +1,13 @@
+{
+  "website_directory": "C:\\xampp\\htdocs\\finance02",
+  "url": "http://localhost/finance02/simulation.html",
+  "backup_directory": "C:\\Users\\sky52\\Desktop\\awft_model_check\\website_backups\\before_web_model_20261120_123942_648039",
+  "installed_at": "20261120_123942_648039",
+  "installed_files": [
+    "simulation.html",
+    "simulation.css",
+    "simulation.js",
+    "get_model_simulation.php",
+    "model_service_config.php"
+  ]
+}

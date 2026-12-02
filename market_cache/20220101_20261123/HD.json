@@ -1,0 +1,8 @@
+{
+  "ticker": "HD",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-24",
+  "downloaded_at_utc": "2026-11-24T00:30:21.302438+00:00",
+  "sha256": "dbd291d281f9a51e47f0c9aae31a56fd08c35f854be42960e636af51e58581d7",
+  "provider": "Yahoo Finance / yfinance"
+}

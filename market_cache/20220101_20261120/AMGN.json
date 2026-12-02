@@ -1,0 +1,8 @@
+{
+  "ticker": "AMGN",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-21",
+  "downloaded_at_utc": "2026-11-21T00:30:11.849260+00:00",
+  "sha256": "78ac3d3258a6ee6c842243b21a0dc13c81299b03ecb194f67d356b5b591be334",
+  "provider": "Yahoo Finance / yfinance"
+}

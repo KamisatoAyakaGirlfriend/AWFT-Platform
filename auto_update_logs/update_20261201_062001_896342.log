@@ -1,0 +1,51 @@
+[1/3] 下載並驗證完整行情：2026-01-02 至 2026-11-30…
+C:\Users\sky52\Desktop\awft_model_check\prepare_2026.py:56: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  completed = closes.loc[closes + pd.Timedelta(minutes=45) <= now]
+
+準備期間：2026-01-02 至 2026-11-30（229 個交易日）
+另下載 2022 年起的歷史資料，供技術指標與風控暖機。
+[下載 1/31] AAPL
+[下載 2/31] AMGN
+[下載 3/31] AMZN
+[下載 4/31] AXP
+[下載 5/31] BA
+[下載 6/31] CAT
+[下載 7/31] CRM
+[下載 8/31] CSCO
+[下載 9/31] CVX
+[下載 10/31] DIS
+[下載 11/31] GS
+[下載 12/31] HD
+[下載 13/31] HON
+[下載 14/31] IBM
+[下載 15/31] JNJ
+[下載 16/31] JPM
+[下載 17/31] KO
+[下載 18/31] MCD
+[下載 19/31] MMM
+[下載 20/31] MRK
+[下載 21/31] MSFT
+[下載 22/31] NKE
+[下載 23/31] NVDA
+[下載 24/31] PG
+[下載 25/31] SHW
+[下載 26/31] TRV
+[下載 27/31] UNH
+[下載 28/31] V
+  V 第 1/3 次未完成：V 的開高低收關係不合法。
+  V 第 2/3 次未完成：V 的開高低收關係不合法。
+  V 第 3/3 次未完成：V 的開高低收關係不合法。
+
+資料準備未完成，請保留錯誤訊息：
+Traceback (most recent call last):
+  File "C:\Users\sky52\Desktop\awft_model_check\prepare_2026.py", line 308, in main
+    prepare(args.year, args.end, args.refresh, args.output_dir)
+  File "C:\Users\sky52\Desktop\awft_model_check\prepare_2026.py", line 251, in prepare
+    downloaded.append(download_ticker(ticker, sessions, cache_dir, refresh))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sky52\Desktop\awft_model_check\prepare_2026.py", line 156, in download_ticker
+    raise RuntimeError(f"{ticker} 下載／檢查未完成：{last_error}。已完成的其他股票會保留快取，可稍後重跑。")
+RuntimeError: V 下載／檢查未完成：V 的開高低收關係不合法。。已完成的其他股票會保留快取，可稍後重跑。
+
+本次未完成：更新步驟失敗（代碼 1），請查看本次記錄上方的錯誤訊息。
+記錄：C:\Users\sky52\Desktop\awft_model_check\auto_update_logs\update_20261201_062001_896342.log

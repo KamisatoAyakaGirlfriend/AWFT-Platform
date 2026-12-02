@@ -1,0 +1,8 @@
+{
+  "ticker": "CVX",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-12-02",
+  "downloaded_at_utc": "2026-12-01T21:50:09.007415+00:00",
+  "sha256": "1d8a6500fc89655691247ffa2b9ceddb58a911e982686d2adc34ef0fc521b16b",
+  "provider": "Yahoo Finance / yfinance"
+}

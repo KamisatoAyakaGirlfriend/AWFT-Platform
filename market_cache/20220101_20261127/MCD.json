@@ -1,0 +1,8 @@
+{
+  "ticker": "MCD",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-28",
+  "downloaded_at_utc": "2026-11-30T14:07:22.354782+00:00",
+  "sha256": "517cc373429bb50f894b1a13721215e4ca9635a2eb1ea7b5ac2c45d3bc7d2ef3",
+  "provider": "Yahoo Finance / yfinance"
+}

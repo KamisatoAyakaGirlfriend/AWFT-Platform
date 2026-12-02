@@ -1,0 +1,8 @@
+{
+  "ticker": "KO",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-12-02",
+  "downloaded_at_utc": "2026-12-01T21:50:11.155084+00:00",
+  "sha256": "1753a1b656b66097cfb7dba10d136273dc6249a3eb1e8b691dcb8481e8e71a16",
+  "provider": "Yahoo Finance / yfinance"
+}

@@ -1,0 +1,8 @@
+{
+  "ticker": "JPM",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-26",
+  "downloaded_at_utc": "2026-11-26T00:30:18.419357+00:00",
+  "sha256": "a3a44d8ff8447cebca4558ca70f38cbb1b80713aae3f42a71a42358784791008",
+  "provider": "Yahoo Finance / yfinance"
+}

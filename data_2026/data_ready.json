@@ -1,0 +1,99 @@
+{
+  "status": "ready",
+  "schema_version": 1,
+  "year": 2026,
+  "created_at_utc": "2026-12-01T21:50:27.422414+00:00",
+  "clock_at_start_utc": "2026-12-01T21:50:06.446945+00:00",
+  "first_date": "2026-01-02",
+  "last_date": "2026-12-01",
+  "trading_days": 230,
+  "stocks": 30,
+  "rows": 6900,
+  "stock_order": [
+    "AAPL",
+    "AMGN",
+    "AMZN",
+    "AXP",
+    "BA",
+    "CAT",
+    "CRM",
+    "CSCO",
+    "CVX",
+    "DIS",
+    "GS",
+    "HD",
+    "HON",
+    "IBM",
+    "JNJ",
+    "JPM",
+    "KO",
+    "MCD",
+    "MMM",
+    "MRK",
+    "MSFT",
+    "NKE",
+    "NVDA",
+    "PG",
+    "SHW",
+    "TRV",
+    "UNH",
+    "V",
+    "VZ",
+    "WMT"
+  ],
+  "indicator_order": [
+    "macd",
+    "boll_ub",
+    "boll_lb",
+    "rsi_30",
+    "cci_30",
+    "dx_30",
+    "close_30_sma",
+    "close_60_sma"
+  ],
+  "state_dim": 301,
+  "action_dim": 30,
+  "risk_indicator": "vix",
+  "vix_threshold": 70,
+  "warmup_start": "2022-01-03",
+  "calendar": "XNYS",
+  "publication_buffer_minutes": 45,
+  "price_adjustment": "OHLC multiplied by Yahoo Adj Close / Close; original volume retained",
+  "missing_value_policy": "fail in target period; no backward fill and no zero-filled prices",
+  "snapshot_note": "Prices reflect the adjustment basis at download time; each raw cache includes its retrieval timestamp.",
+  "model_sha256": "dc50679357bd39aaf11ea1aa448348a11db025a0365a815a0e7945e2059e2b63",
+  "model_source_commit": "21670c6def991a531e4025db6fd760bdfd417ce2",
+  "model_probes": [
+    {
+      "date": "2026-01-02",
+      "state_dim": 301,
+      "action_dim": 30,
+      "status": "passed"
+    },
+    {
+      "date": "2026-12-01",
+      "state_dim": 301,
+      "action_dim": 30,
+      "status": "passed"
+    }
+  ],
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "yfinance": "1.8.0",
+    "stockstats": "0.6.5",
+    "exchange-calendars": "4.13.3",
+    "torch": "2.15.0+cpu"
+  },
+  "files": {
+    "model_input.csv": {
+      "sha256": "f35830c794098d47e66e6b2b682ff15803ba899d81540ec91ce0d75838168ab1",
+      "bytes": 1951266
+    },
+    "prices_snapshot.csv": {
+      "sha256": "7e0be9ed8e918282ab222347a36cb30ef5230c41fff1e0dbff6522f50b5d570a",
+      "bytes": 7785561
+    }
+  },
+  "note": "資料與特徵準備完成，尚未進行逐日帳戶模擬或計算績效。"
+}

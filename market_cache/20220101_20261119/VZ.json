@@ -1,0 +1,8 @@
+{
+  "ticker": "VZ",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-20",
+  "downloaded_at_utc": "2026-11-20T17:14:45.217503+00:00",
+  "sha256": "375c37c8ea4fbce7fae49f5bc448789b188aab6bfd87bad1549820ca642c332b",
+  "provider": "Yahoo Finance / yfinance"
+}

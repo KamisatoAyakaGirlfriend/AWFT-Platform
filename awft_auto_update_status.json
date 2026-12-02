@@ -1,0 +1,27 @@
+{
+  "status": "up_to_date",
+  "checked_at_utc": "2026-12-02T00:30:07.491316+00:00",
+  "updated_at_utc": "2026-12-01T21:50:40.301156+00:00",
+  "last_date": "2026-12-01",
+  "records": 6900,
+  "last_successful_pipeline_sha256": "72a1adae1ddcdec9798fc2176053c131f4b8f0f903552d191e95adb5175e6530",
+  "output_directory": "C:\\Users\\sky52\\Desktop\\awft_model_check\\auto_update_runs\\run_20261202_055005_094689",
+  "summary": {
+    "total_asset": 1167237.9281150864,
+    "cash": 42.56772537683962,
+    "cash_weight": 3.646876472355562e-05,
+    "stock_weight": 0.9999635312352764,
+    "stock_count": 30,
+    "held_count": 7,
+    "action_counts": {
+      "Buy": 0,
+      "Sell": 0,
+      "Hold": 30
+    }
+  },
+  "message": "資料已是最新，沒有新交易日，本次略過下載與匯入。",
+  "next_plan": {
+    "created": 0,
+    "latest_target_date": "2026-12-02"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "ticker": "AMZN",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-12-01",
+  "downloaded_at_utc": "2026-12-01T10:25:55.147636+00:00",
+  "sha256": "d2526357b40a03254b5e313d34699c16fbbb794df5879a3caef84e7813b62b47",
+  "provider": "Yahoo Finance / yfinance"
+}

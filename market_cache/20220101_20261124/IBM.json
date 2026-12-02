@@ -1,0 +1,8 @@
+{
+  "ticker": "IBM",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-25",
+  "downloaded_at_utc": "2026-11-25T00:30:18.950528+00:00",
+  "sha256": "2b7b28059bef17f1fb63d031b7a3a164d775c3fa3bbb1f53c7b9e596b6c64d73",
+  "provider": "Yahoo Finance / yfinance"
+}

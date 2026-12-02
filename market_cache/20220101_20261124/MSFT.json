@@ -1,0 +1,8 @@
+{
+  "ticker": "MSFT",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-25",
+  "downloaded_at_utc": "2026-11-25T00:30:21.105925+00:00",
+  "sha256": "ecd565679d948d524216b20796b1c063e5a3644220dfc5ed8e2dbc78d496fd3d",
+  "provider": "Yahoo Finance / yfinance"
+}

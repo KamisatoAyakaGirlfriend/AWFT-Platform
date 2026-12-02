@@ -1,0 +1,8 @@
+{
+  "ticker": "CRM",
+  "download_start": "2022-01-01",
+  "end_exclusive": "2026-11-26",
+  "downloaded_at_utc": "2026-11-26T00:30:16.126244+00:00",
+  "sha256": "fc3fd668e8b3c7c911293558a263adc0ce67e3042f44f4098e0d30b976b578e3",
+  "provider": "Yahoo Finance / yfinance"
+}

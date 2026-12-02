@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>行情與資產總覽｜投資分析平台</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2316324f%22%2F%3E%3Cpath%20d%3D%22M6%2023L12%2017L17%2020L26%209%22%20fill%3D%22none%22%20stroke%3D%22%232dd4bf%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+  <link href="style.css?v=header-layout-1" rel="stylesheet">
+  <link href="portfolio.css?v=stock-preview-20261121" rel="stylesheet">
+
+  <link href="dashboard.css?v=modes-inline-20261122" rel="stylesheet">
+
+  <link href="app-nav.css?v=sidebar-20261118" rel="stylesheet">
+  <script src="app-nav.js?v=sidebar-20261118" defer></script>
+
+  <!-- 引入 Chart.js 與外掛 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@1.1.1/dist/chartjs-plugin-zoom.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+
+  <!-- 可輸入下拉式選單 -->
+  <!--<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>-->
+
+  <!-- 你的繪圖程式 -->
+  <script src="dashboard.js?v=modes-stable-20261122" defer></script>
+  <script src="date-picker.js?v=simulation-20261118" defer></script>
+  <script src="chart-measurement.js?v=modes-stable-20261122" defer></script>
+  <script src="chart-crosshair.js?v=quote-polish-20261122" defer></script>
+  <script src="chart.js?v=price-volume-panels-20261122" defer></script>
+  <script src="stock-preview.js?v=stock-preview-20261121" defer></script>
+  <script src="portfolio.js?v=stock-preview-20261121" defer></script>
+</head>
+
+<body>
+  <header class="dashboard-header">
+    <div><h1>行情與資產總覽</h1><p class="dashboard-page-subtitle">整合市場行情、模型訊號與投資組合。</p></div>
+  </header>
+  <section class="dashboard-toolbar" id="dashboard-toolbar" aria-label="股票、模型與日期設定">
+    <div class="dashboard-field"><label for="countrySelect">市場</label>
+      <select id="countrySelect" autocomplete="off"><option value="" selected disabled hidden>請選擇市場</option><option value="us">🇺🇸 美國</option><option value="tw">🇹🇼 台灣</option></select></div>
+    <div class="dashboard-field"><label for="model">模型</label>
+      <select id="model" autocomplete="off"><option value="" selected disabled hidden>請選擇模型</option><option value="reinforce">AWFT</option><option value="transformer">OpenCast_Transformer</option><option value="ai">許</option></select></div>
+    <div class="dashboard-field dashboard-stock"><label for="stockSelect">股票</label><select id="stockSelect" aria-label="選擇股票" autocomplete="off" disabled><option value="" selected disabled hidden>請先選擇市場</option></select></div>
+    <div class="dashboard-field"><label for="query-date-trigger">查詢日期</label>
+      <input type="date" id="selectTime" name="selectTime" autocomplete="off" hidden>
+      <button type="button" id="query-date-trigger" class="query-date-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="query-date-calendar">
+        <span id="query-date-value" class="query-date-placeholder">選擇日期</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 11h18"/></svg>
+      </button>
+    </div>
+  </section>
+  <main id="main-container">
+    <section id="portfolio-section" class="dashboard-section" aria-label="當日投資組合">
+      <div id="portfolio-host"></div>
+    </section>
+    <section id="price-section" class="dashboard-section" aria-labelledby="stocktitle">
+      <div class="chart-section-heading">
+        <div><h2 id="stocktitle">個股行情與技術分析</h2></div>
+        <button type="button" id="toggle-panel-btn" aria-controls="control-panel" aria-expanded="true">收合圖表設定</button>
+      </div>
+      <div class="chart-status-line"><p id="airesult" aria-live="polite"></p><div id="trade-summary" aria-live="polite" hidden></div></div>
+      <div class="chart-workspace">
+          <div class="chart-interaction-toolbar">
+            <div class="chart-drag-modes" role="group" aria-label="圖表拖曳模式">
+              <button type="button" id="chart-mode-pan" aria-pressed="true" disabled>移動圖表</button>
+              <button type="button" id="chart-mode-measure" aria-pressed="false" disabled>區間漲跌</button>
+            </div>
+            <button type="button" id="chart-measure-clear" disabled>清除量測</button>
+            <p id="chart-measure-hint" data-layout-hint="拖曳移動、滾輪縮放；點一下固定日期，再點解除，← → 逐日查看。"><span class="chart-measure-hint-text">拖曳移動、滾輪縮放；點一下固定日期，再點解除，← → 逐日查看。</span></p>
+          </div>
+      <div class="chart-layout">
+        <div class="chart-tools">
+          <div class="chart-readouts">
+          <section id="chart-quote-info" class="chart-quote-info" aria-label="所選日期的股價、成交量與技術指標">
+            <div class="chart-quote-primary">
+              <div class="chart-quote-date"><div class="chart-quote-date-label">日期<span id="chart-quote-state" hidden></span></div><time id="chart-quote-date">—</time></div>
+              <dl class="chart-quote-ohlcv">
+                <div><dt>開盤價</dt><dd id="chart-quote-open">—</dd></div>
+                <div><dt>最高價</dt><dd id="chart-quote-high">—</dd></div>
+                <div><dt>最低價</dt><dd id="chart-quote-low">—</dd></div>
+                <div class="chart-quote-close"><dt>收盤價</dt><dd id="chart-quote-close">—</dd></div>
+                <div class="chart-quote-volume"><dt>成交量</dt><dd id="chart-quote-volume">—</dd></div>
+              </dl>
+            </div>
+            <div id="chart-quote-indicators" class="chart-quote-indicators" tabindex="0" aria-label="技術指標數值，可左右捲動" hidden></div>
+          </section>
+          <section id="chart-measure-result" class="chart-measure-result" aria-label="區間漲跌量測結果" hidden>
+              <div class="chart-measure-summary"><span>區間漲跌</span><strong id="chart-measure-percent"></strong></div>
+              <dl><div><dt>起點收盤</dt><dd><span id="chart-measure-start-date"></span><strong id="chart-measure-start-price"></strong></dd></div>
+                  <div><dt>終點收盤</dt><dd><span id="chart-measure-end-date"></span><strong id="chart-measure-end-price"></strong></dd></div></dl>
+              <div class="chart-measure-meta"><p id="chart-measure-difference"></p><p id="chart-measure-days" class="chart-measure-days"></p></div>
+          </section>
+          </div>
+        </div>
+        <div class="chart-column">
+          <div id="chart-wrap">
+            <canvas id="kLineChart" tabindex="0" aria-label="股票價格與成交量圖" aria-describedby="chart-measure-hint" title="移動游標對照日期；點一下固定日期，再點解除。固定後可按左右方向鍵逐日查看，Esc 解除固定。"></canvas>
+          </div>
+          <p id="chart-cursor-announcement" class="calendar-sr-only" role="status" aria-live="polite"></p>
+          <p id="chart-measure-announcement" class="calendar-sr-only" role="status" aria-live="polite"></p>
+          <section id="profit-results" class="profit-results" aria-labelledby="profit-results-title" hidden>
+            <header class="profit-results-heading">
+              <div><h3 id="profit-results-title">條件交易紀錄</h3><p id="profit-results-context"></p></div>
+              <button type="button" id="toggle-profit-results" aria-expanded="true" aria-controls="profit-results-body">收合紀錄</button>
+            </header>
+            <div id="profit-results-body"><div id="sellresult" aria-label="交易摘要與明細"></div></div>
+          </section>
+          <a class="pf-chart-link dashboard-back-link" href="#portfolio-section">回到投資組合</a>
+        </div>
+        <aside id="control-panel" aria-label="股價圖設定">
+          <div class="control-panel-top">
+            <h2 class="control-panel-title">圖表設定</h2>
+            <div class="chart-panel-actions"><button type="button" id="resetBtn">重置圖片</button><button type="button" id="toggleDarkMode" title="切換股價圖白黑底">切換白黑底</button></div>
+          </div>
+          <div class="control-panel-body">
+          <h3>圖表時間範圍</h3>
+
+    <select id="timeRange">
+      <option value="5" >最近一周</option>
+      <option value="20">最近一個月</option>
+      <option value="60" selected>最近三個月</option>
+      <option value="120">最近半年</option>
+      <option value="240">最近一年</option>
+      <option value="all">全部資料</option>
+    </select>
+    <details id="panel-technical" class="control-section" open>
+      <summary><span class="control-section-title">技術分析</span><span class="control-section-state" aria-hidden="true"></span></summary>
+      <div class="control-section-body">
+    <label style="color:rgba(40,222,235,1)"><input type="checkbox" id="toggleClose" checked> 收盤價</label><!--checked代表預設選擇-->
+    <label style="color:rgba(117,136,10,1)"><input type="checkbox" id="toggleOpen" checked> 開盤價</label>
+    <label style="color:#9333ea"><input type="checkbox" id="toggleHigh"> 每日最高價</label>
+    <label style="color:#2563eb"><input type="checkbox" id="toggleLow"> 每日最低價</label>
+    <label><input type="checkbox" id="toggleKLine" checked> KD線</label>
+    <label style="color:rgba(113,174,205,1)"><input type="checkbox" id="toggleSMA5"> sma5日線</label>
+    <label style="color:rgba(226,234,15,1)"><input type="checkbox" id="toggleSMA10"> sma10日線</label>
+    <label style="color:rgb(71,221,134)"><input type="checkbox" id="toggleSMA20" > sma20日線</label>
+    <label><input type="checkbox" id="toggleVolume" checked> 成交量</label>
+    <label style="color:blue"><input type="checkbox" id="toggleDif" > DIF快線</label>
+    <label style="color:orange"><input type="checkbox" id="toggleMacd" > MACD慢線</label>
+    <label style="color:rgba(177,153,174,1)"><input type="checkbox" id="toggleObv" > OBV線</label>
+    <label style="color:rgba(196,154,28,0.78)"><input type="checkbox" id="toggleAdl" > ADL線</label>
+    <label style="color:pink"><input type="checkbox" id="toggleBias5" > 5日乖離率</label>
+    <label style="color:rgba(212,236,54,0.69)"><input type="checkbox" id="toggleBias10" > 10日乖離率</label>
+    <label style="color:rgba(52,203,52,0.69)"><input type="checkbox" id="toggleBias20" > 20日乖離率</label>
+    <label style="color:rgba(95,27,173,1)"><input type="checkbox" id="toggleEMA50" > EMA50</label>
+    <label style="color:rgba(211,78,129,1)"><input type="checkbox" id="toggleAtr14" > ATR14</label>
+    
+      </div>
+    </details>
+    <details id="panel-advanced" class="control-section">
+      <summary><span class="control-section-title">進階選項</span><span class="control-section-state" aria-hidden="true"></span></summary>
+      <div class="control-section-body">
+    <label><input type="checkbox" id="toggleMinClose"> 最佳買點</label>
+    <label><input type="checkbox" id="toggleMaxOpen"> 最佳賣點</label>
+    <div id="advancedOptions">
+      <label><input type="checkbox" class="filter-condition" value="smagolden_cross"> sma5突破sma10</label>
+      <label><input type="checkbox" class="filter-condition" value="smadeath_cross"> sma5跌破sma10</label>
+      <label><input type="checkbox" class="filter-condition" value="three_red_candles"> 連續三天紅柱</label>
+      <label><input type="checkbox" class="filter-condition" value="three_green_candles"> 連續三天綠柱</label>
+      <label><input type="checkbox" class="filter-condition" value="three_volume_up"> 成交量連續三日上升</label>
+      <label><input type="checkbox" class="filter-condition" value="three_volume_down"> 成交量連續三日下跌</label>
+      <label><input type="checkbox" class="filter-condition" value="macdgolden_cross"> DIF快線突破MACD慢線</label>
+      <label><input type="checkbox" class="filter-condition" value="macddeath_cross"> DIF快線跌破MACD慢線</label>
+      <label><input type="checkbox" class="filter-condition" value="three_obv_up"> OBV連三日上升</label>
+      <label><input type="checkbox" class="filter-condition" value="three_obv_down"> OBV連三日下降</label>
+      <label><input type="checkbox" class="filter-condition" value="biagolden_cross"> bia5突破bia10</label>
+      <label><input type="checkbox" class="filter-condition" value="biadeath_cross"> bia5跌破bia10</label>
+    </div>
+
+      </div>
+    </details>
+    <details id="panel-profit" class="control-section">
+      <summary><span class="control-section-title">買賣盈虧計算</span><span class="control-section-state" aria-hidden="true"></span></summary>
+      <div class="control-section-body">
+    <div id="buySell" class="profit-calculator">
+      <p class="profit-help">同組勾選的條件須同時成立。</p>
+      <fieldset id="buyConditions" class="profit-condition-group">
+        <legend>買入條件</legend>
+        <button type="button" id="selectBestBuy" class="profit-secondary">套用買入條件</button>
+        <div class="profit-checklist">
+          <label><input type="checkbox" class="profit-condition" name="buyCondition" value="smagolden_cross"> SMA5突破SMA10</label>
+          <label><input type="checkbox" class="profit-condition" name="buyCondition" value="smadeath_cross"> SMA5跌破SMA10</label>
+          <label><input type="checkbox" class="profit-condition" name="buyCondition" value="three_red_candles"> 連續三天紅柱</label>
+          <label><input type="checkbox" class="profit-condition" name="buyCondition" value="three_green_candles"> 連續三天綠柱</label>
+          <label><input type="checkbox" class="profit-condition" name="buyCondition" value="three_volume_up"> 成交量連續三日上升</label>
+          <label><input type="checkbox" class="profit-condition" name="buyCondition" value="three_volume_down"> 成交量連續三日下跌</label>
+          <label><input type="checkbox" class="profit-condition" name="buyCondition" value="macdgolden_cross"> DIF快線突破MACD慢線</label>
+          <label><input type="checkbox" class="profit-condition" name="buyCondition" value="macddeath_cross"> DIF快線跌破MACD慢線</label>
+          <label><input type="checkbox" class="profit-condition" name="buyCondition" value="three_obv_up"> OBV連三日上升</label>
+          <label><input type="checkbox" class="profit-condition" name="buyCondition" value="three_obv_down"> OBV連三日下降</label>
+          <label><input type="checkbox" class="profit-condition" name="buyCondition" value="biagolden_cross"> BIAS5突破BIAS10</label>
+          <label><input type="checkbox" class="profit-condition" name="buyCondition" value="biadeath_cross"> BIAS5跌破BIAS10</label>
+        </div>
+      </fieldset>
+      <fieldset id="sellConditions" class="profit-condition-group">
+        <legend>賣出條件</legend>
+        <button type="button" id="selectBestSell" class="profit-secondary">套用賣出條件</button>
+        <div class="profit-checklist">
+          <label><input type="checkbox" class="profit-condition" name="sellCondition" value="smagolden_cross"> SMA5突破SMA10</label>
+          <label><input type="checkbox" class="profit-condition" name="sellCondition" value="smadeath_cross"> SMA5跌破SMA10</label>
+          <label><input type="checkbox" class="profit-condition" name="sellCondition" value="three_red_candles"> 連續三天紅柱</label>
+          <label><input type="checkbox" class="profit-condition" name="sellCondition" value="three_green_candles"> 連續三天綠柱</label>
+          <label><input type="checkbox" class="profit-condition" name="sellCondition" value="three_volume_up"> 成交量連續三日上升</label>
+          <label><input type="checkbox" class="profit-condition" name="sellCondition" value="three_volume_down"> 成交量連續三日下跌</label>
+          <label><input type="checkbox" class="profit-condition" name="sellCondition" value="macdgolden_cross"> DIF快線突破MACD慢線</label>
+          <label><input type="checkbox" class="profit-condition" name="sellCondition" value="macddeath_cross"> DIF快線跌破MACD慢線</label>
+          <label><input type="checkbox" class="profit-condition" name="sellCondition" value="three_obv_up"> OBV連三日上升</label>
+          <label><input type="checkbox" class="profit-condition" name="sellCondition" value="three_obv_down"> OBV連三日下降</label>
+          <label><input type="checkbox" class="profit-condition" name="sellCondition" value="biagolden_cross"> BIAS5突破BIAS10</label>
+          <label><input type="checkbox" class="profit-condition" name="sellCondition" value="biadeath_cross"> BIAS5跌破BIAS10</label>
+        </div>
+      </fieldset>
+      <div class="profit-actions">
+        <button type="button" id="calcBtn" disabled>計算盈虧</button>
+        <button type="button" id="clearAll" class="profit-secondary">清除條件與結果</button>
+      </div>
+      <button type="button" id="profit-results-link" class="profit-secondary" aria-controls="profit-results" hidden>查看交易紀錄</button>
+      <p id="profit-feedback" class="profit-feedback" role="status" aria-live="polite"></p>
+    </div>
+      </div>
+    </details>
+          </div>
+    
+
+        </aside>
+      </div>
+      </div>
+    </section>
+  </main>
+<script>
+(() => {
+  'use strict';
+  const country = document.getElementById('countrySelect');
+  const model = document.getElementById('model');
+  const stock = document.getElementById('stockSelect');
+  const date = document.getElementById('selectTime');
+  let listRequest = null;
+  let listGeneration = 0;
+
+  function stockPlaceholder(message) {
+    const placeholder = new Option(message, '', true, true);
+    placeholder.disabled = true;
+    placeholder.hidden = true;
+    stock.replaceChildren(placeholder);
+    stock.disabled = true;
+  }
+
+  function clearChart() {
+    if (typeof initDataAndDraw === 'function') initDataAndDraw();
+  }
+
+  async function loadStockList() {
+    listRequest?.abort();
+    listRequest = null;
+    const id = ++listGeneration;
+    const selectedCountry = country.value;
+    stockPlaceholder(selectedCountry ? '正在讀取股票清單…' : '請先選擇市場');
+    clearChart();
+    if (!selectedCountry) return;
+    const controller = new AbortController();
+    listRequest = controller;
+    try {
+      const query = new URLSearchParams({countrySelect: selectedCountry});
+      const response = await fetch(`get_data.php?${query}`, {signal: controller.signal, cache: 'no-store'});
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const result = await response.json();
+      if (id !== listGeneration || country.value !== selectedCountry) return;
+      if (!Array.isArray(result.cnamelist) || result.cnamelist.length === 0) {
+        stockPlaceholder('此市場尚無股票清單');
+        return;
+      }
+      stockPlaceholder('請選擇股票');
+      for (const item of result.cnamelist) {
+        stock.add(new Option(`${item.cname} (${item.symbol})`, item.id));
+      }
+      stock.value = '';
+      stock.disabled = false;
+    } catch (error) {
+      if (error.name === 'AbortError' || id !== listGeneration) return;
+      stockPlaceholder('清單讀取失敗，請重新選擇市場');
+    } finally {
+      if (id === listGeneration) listRequest = null;
+    }
+  }
+
+  function resetSelections() {
+    listGeneration++;
+    listRequest?.abort();
+    listRequest = null;
+    country.value = '';
+    model.value = '';
+    date.value = '';
+    document.getElementById('timeRange').value = '60';
+    stockPlaceholder('請先選擇市場');
+    // One market-change notification refreshes chart and portfolio from the cleared form.
+    country.dispatchEvent(new Event('change'));
+  }
+
+  country.addEventListener('change', loadStockList);
+  // Clear parser defaults before deferred app scripts start, and clear any
+  // browser-restored form values on fresh loads, F5, and history restoration.
+  resetSelections();
+  window.addEventListener('pageshow', resetSelections);
+})();
+</script>
+
+
+</body>
+</html>
